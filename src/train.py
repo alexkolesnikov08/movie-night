@@ -99,6 +99,7 @@ def remove_duplicates(texts, labels):
 def train_epoch(model, loader, optimizer, criterion, device):
     model.train()
     total_loss = 0
+    all_preds, all_labels = [], []
     for batch in loader:
         input_ids = batch["input_ids"].to(device)
         attention_mask = batch["attention_mask"].to(device)
@@ -110,7 +111,10 @@ def train_epoch(model, loader, optimizer, criterion, device):
         loss.backward()
         optimizer.step()
         total_loss += loss.item()
-    return total_loss / len(loader)
+        all_preds.extend(logits.argmax(dim=1).cpu().numpy())
+        all_labels.extend(labels.cpu().numpy())
+    f1 = f1_score(all_labels, all_preds, average="macro")
+    return total_loss / len(loader), f1
 
 
 @torch.no_grad()
@@ -178,7 +182,7 @@ def main():
 
     print("\nTraining")
     for epoch in range(1, EPOCHS + 1):
-        train_loss = train_epoch(model, train_loader, optimizer, criterion, DEVICE)
+        train_loss, train_f1 = train_epoch(model, train_loader, optimizer, criterion, DEVICE)
         scheduler.step()
         val_loss, val_f1 = evaluate(model, val_loader, criterion, DEVICE)
 
@@ -189,7 +193,8 @@ def main():
         print(f"E{epoch:2d}  "
               f"train loss: {train_loss:.4f}  "
               f"val loss: {val_loss:.4f}  "
-              f"val macro f1: {val_f1:.4f}", end="")
+              f"train f1: {train_f1:.4f}  "
+              f"val f1: {val_f1:.4f}", end="")
 
         if val_f1 > best_f1:
             best_f1 = val_f1
@@ -203,7 +208,16 @@ def main():
                 print(f"Early stop at epoch {epoch}")
                 break
 
-    print(f"\nBest val macro F1: {best_f1:.4f}")
+    # Re-evaluate at best checkpoint for clean final metrics
+    model.load_state_dict(torch.load(ROOT / "best_model.pt", weights_only=True))
+    train_loss, train_f1 = evaluate(model, train_loader, criterion, DEVICE)
+    val_loss, val_f1 = evaluate(model, val_loader, criterion, DEVICE)
+
+    print(f"\nTrain Loss:     {train_loss:.4f}")
+    print(f"Train Macro F1: {train_f1:.4f}")
+    print(f"Val Loss:       {val_loss:.4f}")
+    print(f"Val Macro F1:   {val_f1:.4f}")
+    print(f"Final Macro F1 (test by platform): <score from submission.csv>")
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4))
     ax1.plot(train_losses, label="train")

@@ -17,7 +17,7 @@
 
 ```bash
 pip install -r requirements.txt
-python3 src/download_model.py   # скачать весы rubert-tiny2
+python3 src/download_model.py   # скачать веса rubert-tiny2
 python3 src/analyze_data.py     # EDA, графики в png/
 python3 src/train.py            # обучение, best_model.pt
 python3 src/infer.py            # инференс → submission.csv
