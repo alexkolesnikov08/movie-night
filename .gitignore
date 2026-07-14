@@ -1,0 +1,18 @@
+# Environment
+venv/
+.env
+
+# Model weights (download via src/download_model.py)
+weights/
+
+# Output files
+best_model.pt
+submission.csv
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
