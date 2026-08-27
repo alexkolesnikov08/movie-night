@@ -5,9 +5,19 @@ venv/
 # Model weights (download via src/download_model.py)
 weights/
 
+# Embeddings cache (large, regenerate via src/vectorize.py)
+embeddings/
+# Trained models (regenerate via exp_*.py)
+best_model*.pt
+best_mlp*.pt
+catboost*.cbm
+*.cbm
+
 # Output files
 best_model.pt
 submission.csv
+submission_*.csv
+experiments.log
 
 # Python cache
 __pycache__/

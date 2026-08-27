@@ -1,0 +1,42 @@
+[
+  {
+    "agg": "trimmed_mean",
+    "metric": "euclidean",
+    "f1": 0.9261758382827713
+  },
+  {
+    "agg": "trimmed_mean",
+    "metric": "cosine",
+    "f1": 0.92158467563149
+  },
+  {
+    "agg": "mean",
+    "metric": "euclidean",
+    "f1": 0.9201003761307004
+  },
+  {
+    "agg": "mean",
+    "metric": "cosine",
+    "f1": 0.9199611619943299
+  },
+  {
+    "agg": "norm_mean",
+    "metric": "cosine",
+    "f1": 0.9199611619943299
+  },
+  {
+    "agg": "norm_mean",
+    "metric": "euclidean",
+    "f1": 0.9199611619943299
+  },
+  {
+    "agg": "median",
+    "metric": "cosine",
+    "f1": 0.9195950180842303
+  },
+  {
+    "agg": "median",
+    "metric": "euclidean",
+    "f1": 0.9153818313427434
+  }
+]
